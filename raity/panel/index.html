@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2F5C66">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta property="og:site_name" content="Raity"><meta property="og:locale" content="es_AR">
+<meta property="og:image" content="https://benjafares.github.io/raity/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/styles.css">
+<title>Panel del equipo · Raity</title>
+<meta name="robots" content="noindex,nofollow">
+</head>
+<body class="panel-body">
+<header class="top"><div class="wrap"><a class="brand" href="../"><span data-logo></span>Raity</a><span class="chip-seg">Panel del equipo</span></div></header>
+<div id="lock" class="card pin-box">
+  <h2>Panel del equipo</h2><p class="fine">Versión demo. Ingresá el PIN.</p>
+  <form id="pinF"><input type="password" inputmode="numeric" id="pin" maxlength="8" autocomplete="off" aria-label="PIN"><p class="err" id="pinErr" style="display:none">PIN incorrecto.</p><button class="btn btn-p btn-block" style="margin-top:12px">Entrar</button></form>
+</div>
+<main class="panel" id="app" hidden>
+  <div class="demo-banner"><b>Demo local:</b> este panel muestra los casos guardados <b>en este navegador</b> (los que se completaron en este mismo dispositivo) y los de ejemplo. Para ver los casos de todas las familias en un solo lugar, conectá la planilla de Google (ver LEEME). El PIN no es seguridad real.</div>
+  <div class="stats" id="stats"></div>
+  <div class="ptools">
+    <input type="search" id="q" placeholder="Buscar por nombre, caso, ciudad…">
+    <select id="fEstado"><option value="">Todos los estados</option></select>
+    <button class="btn btn-s btn-sm" id="bCsv">Exportar CSV</button>
+    <button class="btn btn-s btn-sm" id="bEj">Cargar casos de ejemplo</button>
+    <button class="btn btn-s btn-sm" id="bImp">Importar (JSON)</button>
+    <button class="btn btn-s btn-sm" id="bSalir">Salir</button>
+  </div>
+  <div class="casos" id="casos"></div>
+</main>
+<script src="../assets/config.js"></script><script src="../assets/calc.js"></script><script src="../assets/common.js"></script>
+<script>
+(function(){
+  var C=RaityCalc,R=Raity,$=function(s){return document.querySelector(s)};
+  var EST=['Nuevo','Contactado','Diagnóstico hecho','En plan','Legajo en armado','Presentado al banco','Aprobado','Escriturado','En pausa','Descartado'];
+  var ASES=['','Sin asignar','Asesor 1','Asesor 2','Benja'];
+  function entrar(){$('#lock').hidden=true;$('#app').hidden=false;render()}
+  if(sessionStorage.getItem('raity_panel')==='1')entrar();
+  $('#pinF').onsubmit=function(e){e.preventDefault();if($('#pin').value===R.CFG.panelPin){sessionStorage.setItem('raity_panel','1');entrar()}else{$('#pinErr').style.display='block'}};
+  $('#bSalir').onclick=function(){sessionStorage.removeItem('raity_panel');location.reload()};
+  $('#fEstado').innerHTML+=EST.map(function(x){return '<option>'+x+'</option>'}).join('');
+  $('#q').oninput=render;$('#fEstado').onchange=render;
+  function render(){
+    var l=R.casos(),q=$('#q').value.toLowerCase(),fe=$('#fEstado').value;
+    var st={total:l.length,nuevos:0,llegan:0,camino:0};l.forEach(function(c){if(c.estado==='Nuevo')st.nuevos++;if(c.resumen&&c.resumen.veredicto==='llega')st.llegan++;else st.camino++});
+    $('#stats').innerHTML='<div><span>Casos</span><b>'+st.total+'</b></div><div><span>Sin contactar</span><b>'+st.nuevos+'</b></div><div><span>Calificarían</span><b>'+st.llegan+'</b></div><div><span>Necesitan plan</span><b>'+st.camino+'</b></div>';
+    var f=l.filter(function(c){return(!fe||c.estado===fe)&&(!q||JSON.stringify([c.id,c.nombre,c.tel,c.perfil&&c.perfil.ciudad,c.perfil&&c.perfil.provincia,c.notas]).toLowerCase().indexOf(q)>=0)});
+    $('#casos').innerHTML=f.length?f.map(card).join(''):'<div class="blk"><p>No hay casos todavía. Completá una <a href="../simulador/">precalificación</a> en este navegador o cargá los casos de ejemplo.</p></div>';
+    document.querySelectorAll('[data-k]').forEach(function(el){el.onchange=function(){var id=el.closest('.caso').getAttribute('data-id'),c=R.getCaso(id);c[el.getAttribute('data-k')]=el.value;c.actualizado=new Date().toISOString();R.upsertCaso(c);if(el.tagName==='SELECT')render()}});
+    document.querySelectorAll('[data-del]').forEach(function(b){b.onclick=function(){if(confirm('¿Borrar el caso '+b.getAttribute('data-del')+' de este dispositivo?')){R.guardarCasos(R.casos().filter(function(c){return c.id!==b.getAttribute('data-del')}));render()}}});
+  }
+  function card(c){
+    var s=c.resumen||{},p=c.perfil||{},e=R.esc,f=new Date(c.fecha);
+    var tel=(c.tel||'').replace(/\D/g,'');if(tel&&tel.indexOf('54')!==0)tel='549'+tel;
+    return '<div class="caso" data-id="'+e(c.id)+'"><div class="ch"><div><b>'+e(c.nombre||'(sin nombre)')+'</b> <span class="fine">'+e(c.id)+'</span></div><span class="pill '+(s.veredicto==='llega'?'ok':'obs')+'">'+(s.veredicto==='llega'?'Calificaría':'Necesita plan')+'</span></div>'+
+      '<div class="meta">'+f.toLocaleDateString('es-AR')+' · '+e([p.ciudad,p.provincia].filter(Boolean).join(', ')||'—')+' · '+(s.ingresoFormal!=null?'ingreso '+C.fmtM(s.ingresoFormal):'')+' · ahorros '+C.fmtM(s.ahorros||0)+(s.mejorBanco?' · <b>'+e(s.mejorBanco)+'</b> hasta '+C.fmtM(s.valorMax)+' ('+C.fmtUSD(s.valorMaxUSD)+')':'')+(c.ahorrosForm?' · ✔ ahorros':'')+(p.atrasos==='actuales'?' · <span style="color:var(--alto)">atrasos</span>':'')+'</div>'+
+      '<div class="edit"><select data-k="estado" aria-label="Estado">'+EST.map(function(x){return '<option'+(x===c.estado?' selected':'')+'>'+x+'</option>'}).join('')+'</select><select data-k="asesor" aria-label="Asesor">'+ASES.map(function(x){return '<option value="'+x+'"'+(x===(c.asesor||'')?' selected':'')+'>'+(x||'Asesor…')+'</option>'}).join('')+'</select><textarea data-k="notas" placeholder="Notas del equipo">'+e(c.notas||'')+'</textarea></div>'+
+      '<div class="ptools" style="margin:8px 0 0">'+(tel?'<a class="btn btn-wa btn-sm" target="_blank" rel="noopener" href="https://wa.me/'+tel+'?text='+encodeURIComponent('Hola '+(c.nombre||'')+', te escribimos de Raity por tu precalificación ('+c.id+').')+'">WhatsApp</a>':'')+'<a class="btn btn-s btn-sm" href="../caso/?id='+encodeURIComponent(c.id)+'" target="_blank">Ver resumen</a><button class="btn btn-s btn-sm" data-del="'+e(c.id)+'">Borrar</button></div></div>';
+  }
+  function csvEsc(v){v=v==null?'':String(v);return /[",\n;]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+  $('#bCsv').onclick=function(){
+    var H=['caso','fecha','nombre','whatsapp','email','provincia','ciudad','primera_vivienda','compra','edades','ingreso_formal','ahorros_ars','cuotas_actuales','atrasos','valor_buscado','veredicto','mejor_banco','tasa','prestamo_max','casa_hasta_ars','casa_hasta_usd','estado','asesor','notas','ahorros_form','consent_privacidad','consent_contacto','consent_avisos'];
+    var rows=R.casos().map(function(c){var p=c.perfil||{},s=c.resumen||{},k=c.consentimientos||{};return [c.id,c.fecha,c.nombre,c.tel,c.email,p.provincia,p.ciudad,p.primeraVivienda?'sí':'no',p.compra,(p.edades||[]).join('/'),s.ingresoFormal,Math.round(s.ahorros||0),p.deudasCuotas,p.atrasos,p.valorPropiedad,s.veredicto,s.mejorBanco,s.tasa,s.prestamoMax,s.valorMax,s.valorMaxUSD,c.estado,c.asesor,c.notas,c.ahorrosForm?JSON.stringify(c.ahorrosForm.resumen):'',k.privacidad,k.contacto,k.avisosPropiedades]});
+    var csv='\ufeff'+[H].concat(rows).map(function(r){return r.map(csvEsc).join(',')}).join('\n');
+    var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='casos-raity-'+new Date().toISOString().slice(0,10)+'.csv';a.click();
+  };
+  $('#bImp').onclick=function(){var t=prompt('Pegá el JSON de uno o varios casos');if(!t)return;try{var x=JSON.parse(t);(Array.isArray(x)?x:[x]).forEach(R.upsertCaso);render()}catch(e){alert('No es un JSON válido')}};
+  $('#bEj').onclick=function(){
+    var mk=function(n,tel,prov,ciu,ing,tipo,cs,usd,deu,atr,vp,est,ase,nota){var p={provincia:prov,ciudad:ciu,primeraVivienda:true,tipoPropiedad:'usada',compra:ing.length>1?'pareja':'solo',edades:ing.map(function(_,i){return 34-i*2}),personasCargo:1,ffaa:false,ingresos:ing.map(function(v){return{tipo:tipo,antig:'>2',neto:v}}),cuentaSueldo:cs,ahorrosPesos:0,ahorrosUSD:usd,deudasCuotas:deu,atrasos:atr,monProp:'usd',valorPropiedadOriginal:vp,valorPropiedad:vp?vp*R.CFG.parametros.dolar:null,zona:'',parametros:{}};
+      var r=C.evaluar(p,R.CFG),m=r.mejor||{};return{id:R.nuevoId(),fecha:new Date(Date.now()-Math.random()*6*864e5).toISOString(),nombre:n,tel:tel,email:'',perfil:p,resumen:{veredicto:r.veredicto,ingresoFormal:r.ingresoFormal,ahorros:r.ahorros,mejorBanco:m.nombre,tasa:m.tasa&&m.tasa.etiqueta,plazo:m.plazo,prestamoMax:Math.round(m.prestamoMax||0),cuotaMax:Math.round(m.cuotaMax||0),valorMax:Math.round(m.valorMax||0),valorMaxUSD:Math.round((m.valorMax||0)/R.CFG.parametros.dolar),uva:R.CFG.parametros.uva,dolar:R.CFG.parametros.dolar,bancos:[]},estado:est,asesor:ase,notas:nota,origen:'ejemplo',consentimientos:{privacidad:true,contacto:true,avisosPropiedades:false}}};
+    [mk('Laura (ejemplo)','3515550001','Córdoba','Córdoba capital',[1300000],'monotributo','ninguna',18000,0,'no',70000,'Contactado','Asesor 1','Monotributo hace 3 años. Pensaba que no podía.'),
+     mk('Martín y Sofía (ejemplo)','3515550002','Córdoba','Villa Allende',[1500000,1000000],'dependencia','bancor',30000,0,'no',null,'Nuevo','',''),
+     mk('Diego (ejemplo)','3515550003','Córdoba','Río Cuarto',[900000],'dependencia','nacion',8000,150000,'regularizados',null,'En plan','Asesor 2','Plan de ahorro 8 meses.')].forEach(R.upsertCaso);render()};
+})();
+</script>
+</body></html>

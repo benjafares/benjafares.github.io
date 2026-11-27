@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2F5C66">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta property="og:site_name" content="Raity"><meta property="og:locale" content="es_AR">
+<meta property="og:image" content="https://benjafares.github.io/raity/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/styles.css">
+<title>Resumen de tu caso · Raity</title>
+<meta name="robots" content="noindex">
+<style>
+.res-doc{max-width:760px;margin:0 auto;padding:20px 16px 60px}
+.res-doc .hd{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:2px solid var(--suave);padding-bottom:12px;margin-bottom:16px}
+.res-doc dl{display:grid;grid-template-columns:minmax(120px,38%) 1fr;gap:6px 12px;margin:0;font-size:.93rem}
+.res-doc dt{color:var(--tinta-2)}.res-doc dd{margin:0;font-weight:500}
+@media print{.res-doc{padding:0}.blk{border:1px solid #ccc}}
+</style>
+</head>
+<body>
+<header class="top no-print"><div class="wrap"><a class="brand" href="../"><span data-logo></span>Raity</a><span class="chip-seg"><span data-ic="lock" style="width:16px;height:16px;display:inline-block"></span>Datos protegidos</span></div></header>
+<main class="res-doc" id="doc"></main>
+<script src="../assets/config.js"></script><script src="../assets/calc.js"></script><script src="../assets/common.js"></script>
+<script>
+(function(){
+  var C=RaityCalc,R=Raity,id=new URLSearchParams(location.search).get('id'),c=id&&R.getCaso(id),el=document.getElementById('doc');
+  if(!c){el.innerHTML='<div class="blk"><h2>No encontramos ese caso en este dispositivo</h2><p>Los casos se guardan en el celular o la computadora donde se completó la precalificación.</p><a class="btn btn-p" href="../simulador/">Hacer la precalificación</a></div>';return;}
+  var p=c.perfil,s=c.resumen,D=s.dolar,e=R.esc;
+  var T={dependencia:'Relación de dependencia',monotributo:'Monotributo',autonomo:'Responsable inscripto / autónomo',jubilado:'Jubilado/a o pensionado/a',informal:'Sin registrar'};
+  var A={'<1':'menos de 1 año','1-2':'1 a 2 años','>2':'más de 2 años'};
+  var f=new Date(c.fecha);
+  var h='<div class="hd"><a class="brand" href="../" style="font-size:1.3rem"><span data-logo></span>Raity</a><div style="text-align:right"><div class="fine">Resumen de precalificación</div><b class="caso-num" style="font-size:1.15rem">'+e(c.id)+'</b><div class="fine">'+f.toLocaleDateString('es-AR')+' '+f.toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'})+'</div></div></div>';
+  h+='<div class="blk"><h3>Resultado estimado</h3>';
+  if(s.mejorBanco){h+='<p style="font-size:1.05rem">'+(s.veredicto==='llega'?'<b>Calificarías.</b> ':'<b>Hoy no llegás, pero hay camino.</b> ')+'Mejor opción para tu perfil: <b>'+e(s.mejorBanco)+'</b> ('+e(s.tasa)+', '+s.plazo+' años).</p>';
+    h+='<div class="kpis"><div class="kpi"><span>Préstamo máximo</span><b>'+C.fmtM(s.prestamoMax)+'</b></div><div class="kpi"><span>Cuota máxima inicial</span><b>'+C.fmtARS(s.cuotaMax)+'</b></div><div class="kpi"><span>Casa de hasta</span><b>'+C.fmtM(s.valorMax)+'</b><small>'+C.fmtUSD(s.valorMaxUSD)+'</small></div><div class="kpi"><span>Ahorros computados</span><b>'+C.fmtM(s.ahorros)+'</b></div></div>';}
+  else h+='<p><b>Hoy no llegás, pero hay camino.</b> Te contactamos para armar un plan.</p>';
+  if(s.objetivo){h+='<p>Propiedad buscada: <b>'+C.fmtM(s.objetivo.valor)+'</b> ('+C.fmtUSD(s.objetivo.valor/D)+'). '+(s.objetivo.llega?'Entra con '+e(s.objetivo.banco)+', cuota inicial '+C.fmtARS(s.objetivo.cuota)+'.':'Faltan '+C.fmtM(s.objetivo.faltaAhorro)+' de ahorro'+(s.objetivo.faltaIngreso?' o '+C.fmtARS(s.objetivo.faltaIngreso)+' más de ingreso por mes':'')+'.')+'</p>';}
+  if(s.bancos&&s.bancos.length){h+='<div class="tabla-wrap"><table class="t" style="min-width:0;font-size:.82rem"><thead><tr><th>Banco</th><th>Tasa + UVA</th><th>Plazo</th><th>Préstamo</th><th>Casa hasta</th></tr></thead><tbody>'+s.bancos.map(function(b){return '<tr><td><b>'+e(b.banco)+'</b></td><td>'+(b.tasa!=null?C.fmtPct(b.tasa):'—')+'</td><td>'+b.plazo+' a</td><td>'+C.fmtM(b.prestamo)+'</td><td>'+C.fmtM(b.valorMax)+'</td></tr>'}).join('')+'</tbody></table></div>';}
+  h+='</div><div class="blk"><h3>Tus datos</h3><dl>';
+  function row(k,v){h+='<dt>'+k+'</dt><dd>'+v+'</dd>'}
+  row('Nombre',e(c.nombre));row('WhatsApp',e(c.tel));if(c.email)row('Email',e(c.email));
+  row('Dónde',e([p.ciudad,p.provincia].filter(Boolean).join(', ')));row('Primera vivienda',p.primeraVivienda?'Sí':'No');
+  row('Compra',{solo:'Solo/a',pareja:'Con su pareja',familiar:'Con un familiar o codeudor'}[p.compra]+' · edad '+p.edades.join(' y '));
+  p.ingresos.forEach(function(x,i){row(i?'Ingreso cotitular':'Ingreso titular',C.fmtARS(x.neto)+' · '+T[x.tipo]+(x.tipo!=='jubilado'?' · '+A[x.antig]:''))});
+  row('Cuenta sueldo',e(p.cuentaSueldo));row('Ahorros',C.fmtARS(p.ahorrosPesos)+' + '+C.fmtUSD(p.ahorrosUSD));
+  row('Cuotas actuales',C.fmtARS(p.deudasCuotas));row('Atrasos',{no:'No',regularizados:'Sí, regularizados',actuales:'Sí, actuales'}[p.atrasos]);
+  row('Propiedad buscada',p.valorPropiedad?(p.monProp==='usd'?C.fmtUSD(p.valorPropiedadOriginal):C.fmtARS(p.valorPropiedad)):'Sin definir');
+  h+='</dl></div>';
+  if(c.ahorrosForm){var a=c.ahorrosForm;h+='<div class="blk"><h3>Ahorros y origen de fondos</h3><dl>';Object.keys(a.resumen||{}).forEach(function(k){row(e(k),e(a.resumen[k]))});h+='</dl></div>';}
+  h+='<div class="stack no-print"><button class="btn btn-p" onclick="print()">Descargar PDF / imprimir</button><a class="btn btn-wa" href="'+R.waLink('Hola Raity, te paso mi caso '+c.id+'.')+'" target="_blank" rel="noopener">Escribirnos por WhatsApp</a>'+(c.ahorrosForm?'':'<a class="btn btn-s" href="../ahorros/?caso='+encodeURIComponent(c.id)+'">Completar ahorros y origen de fondos</a>')+'</div>';
+  h+='<p class="legal" style="margin-top:14px">Estimación orientativa con UVA '+C.fmtNum(s.uva,2)+' y dólar '+C.fmtARS(D)+'. No es una aprobación: cada banco analiza y decide. Tasas relevadas el '+R.CFG.fechaRelevamiento+'.</p>';
+  el.innerHTML=h;
+  el.querySelectorAll('[data-logo]').forEach(function(x){x.innerHTML=R.LOGO});
+  if(/print=1/.test(location.search))setTimeout(print,400);
+})();
+</script>
+</body></html>

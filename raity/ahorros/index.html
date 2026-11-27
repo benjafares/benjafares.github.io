@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2F5C66">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta property="og:site_name" content="Raity"><meta property="og:locale" content="es_AR">
+<meta property="og:image" content="https://benjafares.github.io/raity/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/styles.css">
+<title>Ahorros y origen de fondos · Raity</title>
+<meta property="og:title" content="Ahorros y origen de fondos · Raity">
+<meta property="og:description" content="El segundo paso: ordenamos tus ahorros para que el banco no te frene.">
+</head>
+<body class="sim-body">
+<header class="top"><div class="wrap"><a class="brand" href="../"><span data-logo></span>Raity</a><span class="chip-seg"><span data-ic="lock" style="width:16px;height:16px;display:inline-block"></span>Datos protegidos</span></div></header>
+<main class="sim" id="main">
+<form id="fa" novalidate>
+ <div id="intro">
+  <span class="kicker">Segundo paso</span>
+  <h1 style="font-size:1.9rem">Tus ahorros y de dónde salieron</h1>
+  <p class="por"><span data-ic="info"></span><span>El banco y la escribanía te van a pedir que justifiques el origen del dinero de la entrada (es una norma de prevención de lavado). Si lo ordenamos antes, no te frena después. <b>No te pedimos comprobantes ahora.</b></span></p>
+  <div id="casoBox"></div>
+ </div>
+
+ <div class="blk"><h3>¿Dónde están hoy?</h3><p class="fine">Marcá todas las que correspondan.</p>
+  <div class="opts c1" id="donde"></div></div>
+
+ <div class="blk"><h3>¿Cuánto tienen?</h3>
+  <div class="row2"><div class="f"><label for="aP">En pesos</label><div class="money"><span>$</span><input type="text" inputmode="numeric" id="aP" data-money placeholder="0"></div></div>
+  <div class="f"><label for="aU">En dólares</label><div class="money usd"><span>US$</span><input type="text" inputmode="numeric" id="aU" data-money placeholder="0"></div></div></div></div>
+
+ <div class="blk"><h3>¿De dónde salieron?</h3><div class="opts c1" id="origen"></div></div>
+
+ <div class="blk"><fieldset style="margin:0"><legend><h3 style="margin:0 0 10px">¿Están declarados?</h3></legend>
+  <div class="opts"><label class="opt"><input type="radio" name="decl" value="Sí, todos" checked><span>Sí, todos</span></label><label class="opt"><input type="radio" name="decl" value="Una parte"><span>Una parte</span></label><label class="opt"><input type="radio" name="decl" value="No"><span>No</span></label><label class="opt"><input type="radio" name="decl" value="No sé"><span>No sé</span></label></div></fieldset>
+  <p class="fine" style="margin:10px 0 0">Sin vergüenza: mucha gente ahorra en efectivo. Hay caminos para ordenarlo.</p></div>
+
+ <div class="blk"><fieldset style="margin:0"><legend><h3 style="margin:0 0 10px">¿Alguien de la familia te ayuda con la entrada?</h3></legend>
+  <div class="opts"><label class="opt"><input type="radio" name="ayuda" value="No" checked><span>No</span></label><label class="opt"><input type="radio" name="ayuda" value="Sí"><span>Sí</span></label></div></fieldset>
+  <div id="ayudaBox" hidden style="margin-top:12px"><div class="row2"><div class="f"><label for="ayM">Monto aprox. (US$)</label><div class="money usd"><span>US$</span><input type="text" inputmode="numeric" id="ayM" data-money></div></div><div class="f"><label for="ayQ">¿Quién?</label><select id="ayQ"><option>Padres</option><option>Suegros</option><option>Hermanos</option><option>Otro familiar</option></select></div></div>
+  <fieldset><legend>¿Cómo te lo darían?</legend><div class="opts"><label class="opt"><input type="radio" name="ayT" value="Donación" checked><span>Me lo regalan (donación)</span></label><label class="opt"><input type="radio" name="ayT" value="Préstamo"><span>Me lo prestan</span></label></div></fieldset></div></div>
+
+ <div class="blk"><h3>¿Qué podrías mostrar si te lo piden?</h3><div class="opts c1" id="docs"></div></div>
+
+ <div class="blk"><fieldset style="margin:0"><legend><h3 style="margin:0 0 10px">¿Cuándo tendrías el dinero disponible?</h3></legend>
+  <div class="opts"><label class="opt"><input type="radio" name="cuando" value="Ya" checked><span>Ya</span></label><label class="opt"><input type="radio" name="cuando" value="1 a 3 meses"><span>En 1 a 3 meses</span></label><label class="opt"><input type="radio" name="cuando" value="3 a 6 meses"><span>En 3 a 6 meses</span></label><label class="opt"><input type="radio" name="cuando" value="Más de 6 meses"><span>Más adelante</span></label></div></fieldset></div>
+
+ <div class="f"><label for="coment">¿Algo más que quieras contarnos?</label><textarea id="coment" placeholder="Opcional"></textarea></div>
+
+ <div class="blk"><h3>Tu conformidad</h3>
+  <div class="f" data-req="ca1"><label class="check"><input type="checkbox" id="ca1"><span>Acepto que Raity use esta información para armar mi plan, según la <a href="../privacidad/" target="_blank">política de privacidad</a>.</span></label><div class="err">Necesitamos tu conformidad.</div></div>
+  <label class="check"><input type="checkbox" id="ca2"><span>Quiero que, cuando avancemos, me pidan la autorización para revisar mi situación en la Central de Deudores del BCRA. <span class="fine">(opcional; la firmás aparte)</span></span></label>
+ </div>
+ <button type="button" class="btn btn-p btn-block" id="bGuardar">Guardar y ver mis próximos pasos</button>
+</form>
+<div id="okBox" hidden></div>
+</main>
+<script src="../assets/config.js"></script><script src="../assets/calc.js"></script><script src="../assets/common.js"></script>
+<script>
+(function(){
+  var C=RaityCalc,R=Raity,$=function(s){return document.querySelector(s)},$$=function(s){return [].slice.call(document.querySelectorAll(s))};
+  function num(v){return +(String(v||'').replace(/\D/g,''))||0}
+  function chk(id,l){$('#'+id).innerHTML=l.map(function(x){return '<label class="opt"><input type="checkbox" name="'+id+'" value="'+x+'"><span>'+x+'</span></label>'}).join('')}
+  chk('donde',['Cuenta bancaria en pesos','Cuenta bancaria en dólares','Efectivo en casa','Caja de seguridad','Plazo fijo, FCI u otras inversiones','Billetera virtual (Mercado Pago, Ualá…)','Cripto']);
+  chk('origen',['Ahorro de mi sueldo o de mi negocio','Venta de una propiedad o un auto','Herencia','Ayuda o regalo de la familia','Indemnización o liquidación final','Préstamo de un familiar','Otro']);
+  chk('docs',['Recibos de sueldo o facturación','Declaración jurada de Ganancias o Bienes Personales','Boleto o escritura de la venta','Declaratoria de herederos','Extractos bancarios','Todavía nada']);
+  $$('[data-money]').forEach(function(el){el.addEventListener('input',function(){var n=num(el.value);el.value=n?C.fmtNum(n):''})});
+  $$('input[name=ayuda]').forEach(function(el){el.onchange=function(){$('#ayudaBox').hidden=el.value!=='Sí'||!el.checked}});
+  var id=new URLSearchParams(location.search).get('caso'),caso=id&&R.getCaso(id);
+  if(caso){$('#casoBox').innerHTML='<div class="mini-sum" style="margin:0 0 6px">Caso <b>'+R.esc(caso.id)+'</b> · '+R.esc(caso.nombre)+'</div>';
+    if(caso.perfil){if(caso.perfil.ahorrosPesos)$('#aP').value=C.fmtNum(caso.perfil.ahorrosPesos);if(caso.perfil.ahorrosUSD)$('#aU').value=C.fmtNum(caso.perfil.ahorrosUSD)}}
+  else $('#casoBox').innerHTML='<div class="f" data-req="nom"><label for="nom">Nombre</label><input type="text" id="nom" autocomplete="given-name"><div class="err">Contanos tu nombre.</div></div><div class="f" data-req="tel"><label for="tel">WhatsApp</label><input type="tel" id="tel" autocomplete="tel"><div class="err">Dejanos un número válido.</div></div><p class="fine">¿Todavía no hiciste la precalificación? <a href="../simulador/">Empezá por acá</a>.</p>';
+  function vals(n){return $$('input[name="'+n+'"]:checked').map(function(x){return x.value})}
+  function v(n){var e=$('input[name="'+n+'"]:checked');return e?e.value:''}
+  $('#bGuardar').onclick=function(){
+    var ok=true;function mark(s,b){var f=document.querySelector('[data-req="'+s+'"]');if(f)f.classList.toggle('invalid',b);if(b)ok=false}
+    mark('ca1',!$('#ca1').checked);if(!caso){mark('nom',$('#nom').value.trim().length<2);mark('tel',$('#tel').value.replace(/\D/g,'').length<8)}
+    if(!ok){var x=document.querySelector('.invalid');x&&x.scrollIntoView({block:'center',behavior:'smooth'});return}
+    var d={donde:vals('donde'),pesos:num($('#aP').value),dolares:num($('#aU').value),origen:vals('origen'),declarados:v('decl'),ayuda:v('ayuda'),ayudaMonto:num(($('#ayM')||{}).value),ayudaQuien:($('#ayQ')||{}).value,ayudaTipo:v('ayT'),docs:vals('docs'),cuando:v('cuando'),comentario:$('#coment').value.trim(),consentimiento:true,autorizaBCRA:$('#ca2').checked,fecha:new Date().toISOString()};
+    var res={'Dónde están':d.donde.join(', ')||'—','Monto':C.fmtARS(d.pesos)+' + '+C.fmtUSD(d.dolares),'Origen':d.origen.join(', ')||'—','Declarados':d.declarados,'Ayuda familiar':d.ayuda==='Sí'?C.fmtUSD(d.ayudaMonto)+' de '+d.ayudaQuien+' ('+d.ayudaTipo.toLowerCase()+')':'No','Puede mostrar':d.docs.join(', ')||'—','Disponible':d.cuando};
+    d.resumen=res;
+    if(!caso){caso={id:R.nuevoId(),fecha:new Date().toISOString(),nombre:$('#nom').value.trim(),tel:$('#tel').value.trim(),estado:'Nuevo',asesor:'',notas:'',origen:'web (solo ahorros)',resumen:{},perfil:null}}
+    caso.ahorrosForm=d;R.upsertCaso(caso);R.enviarPlanilla('ahorros',{id:caso.id,nombre:caso.nombre,tel:caso.tel,ahorros:d});
+    // consejos
+    var t=[];
+    if(d.donde.indexOf('Efectivo en casa')>=0||d.donde.indexOf('Caja de seguridad')>=0)t.push('<b>Bancarizá con tiempo.</b> El dinero de la entrada tiene que pasar por una cuenta. Depositalo unas semanas antes y guardá los comprobantes.');
+    if(d.declarados!=='Sí, todos')t.push('<b>Ordenemos lo no declarado.</b> Según el monto y tu situación hay alternativas (declaraciones juradas, regímenes vigentes). Lo vemos con un contador antes de ir al banco.');
+    if(d.origen.indexOf('Herencia')>=0)t.push('<b>Herencia:</b> vas a necesitar la declaratoria de herederos o la sucesión que muestre de dónde vino el dinero.');
+    if(d.origen.indexOf('Venta de una propiedad o un auto')>=0)t.push('<b>Venta:</b> guardá el boleto o la escritura y el comprobante del cobro.');
+    if(d.ayuda==='Sí'&&d.ayudaTipo==='Donación'||d.origen.indexOf('Ayuda o regalo de la familia')>=0)t.push('<b>Ayuda familiar:</b> conviene documentarla como donación, y quien dona también tiene que poder justificar ese dinero.');
+    if(d.ayuda==='Sí'&&d.ayudaTipo==='Préstamo'||d.origen.indexOf('Préstamo de un familiar')>=0)t.push('<b>Préstamo familiar:</b> ojo, el banco puede tomarlo como una deuda más. Mejor si se puede documentar como donación.');
+    if(d.docs.indexOf('Todavía nada')>=0||!d.docs.length)t.push('<b>Sin papeles todavía:</b> no pasa nada. Te armamos la lista exacta de qué juntar y en qué orden.');
+    if(!t.length)t.push('<b>¡Bien ordenado!</b> Con lo que nos contás, el origen de fondos no debería frenarte.');
+    var wa=R.waLink('Hola Raity, completé el paso de ahorros y origen de fondos. Caso '+caso.id+' ('+caso.nombre+').\n'+Object.keys(res).map(function(k){return '• '+k+': '+res[k]}).join('\n'));
+    $('#fa').hidden=true;var o=$('#okBox');o.hidden=false;
+    o.innerHTML='<div class="res-head"><span class="estado ok">Guardado</span><h2>Gracias, '+R.esc(caso.nombre)+'</h2><p>Caso <b class="caso-num" style="font-size:1.2rem">'+R.esc(caso.id)+'</b></p></div><div class="blk"><h3>Tus próximos pasos con los ahorros</h3><div class="gap">'+t.map(function(x){return '<div class="g">'+x+'</div>'}).join('')+'</div></div><div class="stack"><a class="btn btn-wa" href="'+wa+'" target="_blank" rel="noopener">Enviar por WhatsApp</a><a class="btn btn-s" href="../caso/?id='+encodeURIComponent(caso.id)+'">Ver mi resumen completo (PDF)</a><a class="btn btn-s" href="../">Volver al inicio</a></div>';
+    scrollTo({top:0,behavior:'smooth'});
+  };
+})();
+</script>
+</body></html>

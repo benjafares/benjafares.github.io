@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Precalificación gratis · Raity</title>
+<meta name="description" content="Averiguá en 4 minutos cuánto podrías pedir para tu casa y qué banco te conviene. Sin DNI ni claves.">
+<meta name="theme-color" content="#2F5C66">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta property="og:type" content="website"><meta property="og:locale" content="es_AR"><meta property="og:site_name" content="Raity">
+<meta property="og:title" content="¿Cuánto podrías pedir para tu casa? · Raity">
+<meta property="og:description" content="Precalificá gratis en 4 minutos, sin DNI ni claves. Comparamos 7 bancos.">
+<meta property="og:url" content="https://benjafares.github.io/raity/simulador/">
+<meta property="og:image" content="https://benjafares.github.io/raity/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body class="sim-body">
+<header class="top"><div class="wrap">
+  <a class="brand" href="../" aria-label="Raity, inicio"><span data-logo></span>Raity</a>
+  <span class="chip-seg"><span data-ic="lock" style="width:16px;height:16px;display:inline-block"></span>Datos protegidos</span>
+</div></header>
+
+<main class="sim" id="main">
+  <div id="progWrap" hidden>
+    <div class="prog" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="prog-txt"><span id="progTxt">Paso 1 de 6</span><span id="progTime">≈ 4 min</span></div>
+  </div>
+
+  <svg class="casita" id="casita" viewBox="0 0 260 150" role="img" aria-label="Tu casita se va armando a medida que avanzás">
+    <defs><radialGradient id="glow"><stop offset="0" stop-color="#F5CF86" stop-opacity=".9"/><stop offset="1" stop-color="#F5CF86" stop-opacity="0"/></radialGradient></defs><circle class="luz" id="luz" cx="130" cy="96" r="95" fill="url(#glow)"/>
+    <g class="pz" data-p="1" fill="none" stroke-linecap="round">
+      <path d="M48 70 C 46 118, 92 140, 130 140 C 168 140, 214 118, 212 70" stroke="#F5CF86" stroke-width="10"/>
+      <path d="M62 104 C 80 128, 108 134, 146 131" stroke="#6E9FA8" stroke-width="8"/>
+      <path d="M112 137 C 150 137, 182 126, 196 104" stroke="#E3A487" stroke-width="8"/>
+    </g>
+    <rect class="pz" data-p="2" x="86" y="70" width="88" height="56" rx="5" fill="#6E9FA8"/>
+    <path class="pz" data-p="3" d="M130 26 L184 70 Q186 73 182 73 L78 73 Q74 73 76 70 Z" fill="#2F5C66"/>
+    <rect class="pz" data-p="4" x="120" y="92" width="20" height="34" rx="5" fill="#F5CF86"/>
+    <g class="pz" data-p="5"><rect x="148" y="84" width="18" height="16" rx="3" fill="#DCEBEC"/><path d="M157 84v16M148 92h18" stroke="#6E9FA8" stroke-width="2"/><rect x="94" y="84" width="18" height="16" rx="3" fill="#DCEBEC"/><path d="M103 84v16M94 92h18" stroke="#6E9FA8" stroke-width="2"/></g>
+    <g class="pz" data-p="6"><rect x="158" y="36" width="12" height="22" rx="2" fill="#2F5C66"/><circle cx="168" cy="26" r="5" fill="#DCEBEC"/><circle cx="178" cy="17" r="4" fill="#DCEBEC" opacity=".7"/></g>
+  </svg>
+
+  <form id="f" novalidate autocomplete="on">
+
+  <!-- 0 bienvenida -->
+  <section class="paso on" data-s="0" aria-labelledby="h0">
+    <h1 id="h0" style="font-size:2rem">Averiguá cuánto podrías pedir para tu casa</h1>
+    <p class="lead" style="font-size:1rem">Son 6 pasos cortos, unos 4 minutos. Al final te mostramos una estimación por banco, la casa que podrías comprar y qué te falta para llegar.</p>
+    <div class="blk"><div class="stack">
+      <div class="alerta info"><span data-ic="check"></span><div><b>No te pedimos DNI, claves ni fotos.</b><br>Con datos aproximados alcanza. Los papeles, recién si decidís avanzar.</div></div>
+      <div class="alerta info"><span data-ic="lock"></span><div><b>Tus datos se usan solo para estimar tu crédito.</b><br>Ves el resultado sin dejarnos tu contacto. Nada se envía si no lo decidís vos.</div></div>
+      <div class="alerta info"><span data-ic="info"></span><div><b>Es una estimación, no una aprobación.</b><br>Cada banco decide. Te decimos con honestidad dónde estás parado.</div></div>
+    </div></div>
+    <button type="button" class="btn btn-p btn-block" data-go="1">Empezar</button>
+    <p class="legal" style="margin-top:12px">Al continuar aceptás que procesemos estos datos en tu celular para hacer la cuenta. Leé la <a href="../privacidad/">política de privacidad</a>.</p>
+  </section>
+
+  <!-- 1 dónde -->
+  <section class="paso" data-s="1" aria-labelledby="h1">
+    <h2 id="h1">Dónde querés comprar</h2>
+    <p class="por"><span data-ic="info"></span>Hay bancos provinciales con tasas más bajas para quienes viven y compran en su provincia.</p>
+    <div class="f" data-req="provincia"><label for="provincia">Provincia</label><select id="provincia" name="provincia"></select><div class="err">Elegí una provincia.</div></div>
+    <div class="f"><label for="ciudad">Ciudad o localidad</label><input type="text" id="ciudad" name="ciudad" placeholder="Ej.: Córdoba capital, Villa Carlos Paz" autocomplete="address-level2"></div>
+    <fieldset><legend>¿Es tu primera vivienda?</legend>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="primera" value="si" checked><span>Sí, no tengo otra propiedad</span></label>
+        <label class="opt"><input type="radio" name="primera" value="no"><span>No, ya tengo una</span></label>
+      </div></fieldset>
+    <fieldset><legend>¿Qué tipo de propiedad?</legend>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="tipoProp" value="usada" checked><span>Usada</span></label>
+        <label class="opt"><input type="radio" name="tipoProp" value="estrenar"><span>A estrenar</span></label>
+        <label class="opt"><input type="radio" name="tipoProp" value="pozo"><span>Desde el pozo</span></label>
+        <label class="opt"><input type="radio" name="tipoProp" value="construccion"><span>Construir en mi terreno</span></label>
+      </div></fieldset>
+  </section>
+
+  <!-- 2 quiénes -->
+  <section class="paso" data-s="2" aria-labelledby="h2">
+    <h2 id="h2">Con quién comprás</h2>
+    <p class="por"><span data-ic="info"></span>Sumar a tu pareja o a un familiar puede mejorar el monto. La edad define el plazo: el crédito tiene que terminar antes de cierta edad.</p>
+    <fieldset><legend>Compro…</legend>
+      <div class="opts c1">
+        <label class="opt"><input type="radio" name="compra" value="solo" checked><span>Solo/a</span></label>
+        <label class="opt"><input type="radio" name="compra" value="pareja"><span>Con mi pareja</span></label>
+        <label class="opt"><input type="radio" name="compra" value="familiar"><span>Con un familiar o codeudor</span></label>
+      </div></fieldset>
+    <div class="row2">
+      <div class="f" data-req="edad1"><label for="edad1">Tu edad</label><input type="number" inputmode="numeric" id="edad1" name="edad1" min="18" max="80" placeholder="Ej.: 34"><div class="err">Entre 18 y 80.</div></div>
+      <div class="f" id="fEdad2" hidden data-req="edad2"><label for="edad2">Edad de quien suma</label><input type="number" inputmode="numeric" id="edad2" name="edad2" min="18" max="80" placeholder="Ej.: 32"><div class="err">Entre 18 y 80.</div></div>
+    </div>
+    <fieldset><legend>Personas a cargo</legend>
+      <div class="opts c3" style="grid-template-columns:repeat(4,1fr)">
+        <label class="opt"><input type="radio" name="cargo" value="0" checked><span>0</span></label>
+        <label class="opt"><input type="radio" name="cargo" value="1"><span>1</span></label>
+        <label class="opt"><input type="radio" name="cargo" value="2"><span>2</span></label>
+        <label class="opt"><input type="radio" name="cargo" value="3"><span>3+</span></label>
+      </div></fieldset>
+    <label class="check"><input type="checkbox" id="ffaa"><span>Soy personal de las Fuerzas Armadas (para ver la línea del IAF)</span></label>
+  </section>
+
+  <!-- 3 ingresos -->
+  <section class="paso" data-s="3" aria-labelledby="h3">
+    <h2 id="h3">Sus ingresos</h2>
+    <p class="por"><span data-ic="info"></span>Lo que entra por mes, en mano. Un número aproximado alcanza. La regla más común: la cuota no puede pasar el 25% del ingreso del hogar.</p>
+    <div id="personas"></div>
+    <div class="f"><label for="cuentaSueldo">¿En qué banco cobran el sueldo?</label>
+      <select id="cuentaSueldo" name="cuentaSueldo">
+        <option value="ninguna">No tengo cuenta sueldo / no sé</option>
+        <option value="bancor">Bancor</option><option value="nacion">Banco Nación</option><option value="bbva">BBVA</option><option value="santander">Santander</option><option value="macro">Banco Macro</option><option value="ciudad">Banco Ciudad</option><option value="corrientes">Banco de Corrientes</option><option value="otro">Otro banco</option>
+      </select>
+      <div class="hint">Cobrar el sueldo en el banco suele bajar la tasa varios puntos.</div></div>
+  </section>
+
+  <!-- 4 ahorros -->
+  <section class="paso" data-s="4" aria-labelledby="h4">
+    <h2 id="h4">Sus ahorros</h2>
+    <p class="por"><span data-ic="info"></span>Los bancos financian entre 70% y 80%. El resto es anticipo, más cerca de un 5% de gastos de escritura. Contá todo lo que podrías usar.</p>
+    <div class="f"><label for="ahPesos">Ahorros en pesos</label><div class="money"><span>$</span><input type="text" inputmode="numeric" id="ahPesos" data-money placeholder="0"></div></div>
+    <div class="f"><label for="ahUSD">Ahorros en dólares</label><div class="money usd"><span>US$</span><input type="text" inputmode="numeric" id="ahUSD" data-money placeholder="0"></div></div>
+    <div class="param"><span>Tipo de cambio que usamos<br><small class="fine" id="dolarLbl"></small></span><div class="money" style="width:140px"><span>$</span><input type="text" inputmode="numeric" id="dolar" data-money></div></div>
+    <div class="mini-sum" id="sumAh">Total: $ 0</div>
+  </section>
+
+  <!-- 5 deudas -->
+  <section class="paso" data-s="5" aria-labelledby="h5">
+    <h2 id="h5">Sus deudas</h2>
+    <p class="por"><span data-ic="info"></span>Sin juicios. El banco resta lo que ya pagás por mes, así que es mejor saberlo antes. Lo que nos contás es confidencial.</p>
+    <div class="f"><label for="deudas">Cuotas que pagan hoy por mes</label><div class="money"><span>$</span><input type="text" inputmode="numeric" id="deudas" data-money placeholder="0"></div><div class="hint">Préstamos personales, compras en cuotas con tarjeta, créditos prendarios. Si no tienen, dejalo en 0.</div></div>
+    <fieldset><legend>¿Tuvieron atrasos en algún pago?</legend>
+      <div class="opts c1">
+        <label class="opt"><input type="radio" name="atrasos" value="no" checked><span>No</span></label>
+        <label class="opt"><input type="radio" name="atrasos" value="regularizados"><span>Sí, pero ya están al día<small>En los últimos 2 años</small></span></label>
+        <label class="opt"><input type="radio" name="atrasos" value="actuales"><span>Sí, tengo atrasos ahora</span></label>
+      </div></fieldset>
+  </section>
+
+  <!-- 6 propiedad -->
+  <section class="paso" data-s="6" aria-labelledby="h6">
+    <h2 id="h6">La casa que buscás</h2>
+    <p class="por"><span data-ic="info"></span>Opcional. Si ya tenés una en mente, te decimos si entra y qué te falta. Si no, te mostramos hasta cuánto podrías buscar.</p>
+    <fieldset><legend>Moneda</legend>
+      <div class="opts"><label class="opt"><input type="radio" name="monProp" value="usd" checked><span>Dólares</span></label><label class="opt"><input type="radio" name="monProp" value="ars"><span>Pesos</span></label></div></fieldset>
+    <div class="f"><label for="valorProp">Valor aproximado de la propiedad</label><div class="money usd" id="mProp"><span id="mPropS">US$</span><input type="text" inputmode="numeric" id="valorProp" data-money placeholder="Opcional"></div></div>
+    <div class="f"><label for="zona">Zona o barrio que te interesa</label><input type="text" id="zona" placeholder="Opcional. Ej.: Nueva Córdoba, Alta Gracia"></div>
+  </section>
+
+  <!-- 7 resultado -->
+  <section class="paso" data-s="7" aria-live="polite" id="resultado"></section>
+
+  <!-- 8 enviar -->
+  <section class="paso" data-s="8" aria-labelledby="h8">
+    <h2 id="h8">Guardá tu caso y te contactamos</h2>
+    <p class="por"><span data-ic="lock"></span>Solo para seguir tu caso. No te vamos a llenar de mensajes ni compartimos tus datos sin tu permiso.</p>
+    <div class="f" data-req="nombre"><label for="nombre">Nombre</label><input type="text" id="nombre" autocomplete="given-name" placeholder="Cómo te llamás"><div class="err">Contanos tu nombre.</div></div>
+    <div class="f" data-req="tel"><label for="tel">WhatsApp</label><input type="tel" id="tel" autocomplete="tel" placeholder="Ej.: 351 555 1234"><div class="err">Dejanos un número válido (con característica).</div></div>
+    <div class="f"><label for="email">Email <span class="fine">(opcional)</span></label><input type="email" id="email" autocomplete="email" placeholder="nombre@mail.com"></div>
+    <div class="f" data-req="consent1"><label class="check"><input type="checkbox" id="c1"><span>Leí y acepto la <a href="../privacidad/" target="_blank">política de privacidad</a> y que Raity use estos datos para estimar mi crédito.</span></label><div class="err">Necesitamos tu conformidad para guardar el caso.</div></div>
+    <div class="f" data-req="consent2"><label class="check"><input type="checkbox" id="c2"><span>Acepto que me contacten por WhatsApp, teléfono o email para seguir mi caso.</span></label><div class="err">Sin esto no podemos contactarte.</div></div>
+    <label class="check"><input type="checkbox" id="c3"><span>Quiero recibir avisos de propiedades que entren en mi crédito. <span class="fine">(opcional, lo podés retirar cuando quieras)</span></span></label>
+    <p class="legal">La consulta a la Central de Deudores del BCRA la hacemos solo si decidís avanzar y con una autorización aparte.</p>
+  </section>
+
+  <!-- 9 listo -->
+  <section class="paso" data-s="9" id="listo" aria-live="polite"></section>
+  </form>
+</main>
+
+<div class="navbar no-print" id="navbar" hidden><div class="in">
+  <button type="button" class="btn btn-s" id="bBack" aria-label="Volver">←</button>
+  <button type="button" class="btn btn-p" id="bNext">Siguiente</button>
+</div></div>
+
+<script src="../assets/config.js"></script>
+<script src="../assets/calc.js"></script>
+<script src="../assets/common.js"></script>
+<script src="../assets/sim.js"></script>
+</body>
+</html>
