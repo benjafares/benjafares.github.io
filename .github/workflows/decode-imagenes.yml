@@ -1,0 +1,25 @@
+name: Decodificar imágenes
+on:
+  push:
+    paths: ["_b64/**"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  decode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decodificar base64 a PNG
+        run: |
+          for f in $(find _b64 -name '*.b64'); do
+            out="${f#_b64/}"; out="${out%.b64}"
+            mkdir -p "$(dirname "$out")"
+            base64 -d "$f" > "$out"
+          done
+          git rm -r -q _b64
+          git config user.name "raity-bot"
+          git config user.email "raity-bot@users.noreply.github.com"
+          git add -A
+          git commit -m "Agregar imágenes (og, íconos)" || exit 0
+          git push
